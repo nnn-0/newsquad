@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Products - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title" data-aos="fade-up">Shop All Products</h1>
+        
+        <div class="filter-sort-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;" data-aos="fade-up">
+            <div class="filter-tabs">
+                <a href="/products" class="filter-btn">All</a>
+                <a href="/products?gender=men" class="filter-btn">Men's</a>
+                <a href="/products?gender=women" class="filter-btn">Women's</a>
+            </div>
+            
+            <select id="sort-select" onchange="window.location.href='/products?sort=' + this.value" style="padding: 10px 20px; border: 1px solid var(--border-color); font-size: 14px;">
+                <option value="newest">Newest</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 50 }}">
+                <div class="product-badges">
+                    {% if product.is_new %}
+                    <span class="badge-new">New</span>
+                    {% endif %}
+                    {% if product.is_trending %}
+                    <span class="badge-trending">Trending</span>
+                    {% endif %}
+                </div>
+                
+                <div class="product-image-wrapper">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+                    {% if product.image_url_2 %}
+                    <img src="{{ product.image_url_2 }}" alt="{{ product.name }}" class="product-image-2">
+                    {% endif %}
+                </div>
+
+                <div class="product-actions">
+                    <button class="quick-add-btn" onclick="window.location.href='/product/{{ product.id }}'">Quick View</button>
+                    <button class="wishlist-btn-card" onclick="addToWishlist({{ product.id }})"><i class="fas fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <a href="/product/{{ product.id }}">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-price">₹{{ product.price }}</p>
+                        {% if product.free_shipping %}
+                        <p class="free-shipping-badge"><i class="fas fa-shipping-fast"></i> Free Shipping Available</p>
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.filter-tabs {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.filter-btn:hover {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    border-color: var(--primary-color);
+}
+</style>
+{% endblock %}

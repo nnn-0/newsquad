@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Products - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h1 style="font-size: 36px;">Manage Products</h1>
+            <div style="display: flex; gap: 15px;">
+                <a href="/admin" class="btn btn-secondary">Dashboard</a>
+                <a href="/admin/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                <thead>
+                    <tr style="background: var(--light-bg);">
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">ID</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Name</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Price</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Category</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Stock</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 15px;">{{ product.id }}</td>
+                        <td style="padding: 15px;">{{ product.name }}</td>
+                        <td style="padding: 15px;">₹{{ product.price }}</td>
+                        <td style="padding: 15px;">{{ product.category }}</td>
+                        <td style="padding: 15px;">{{ product.stock }}</td>
+                        <td style="padding: 15px;">
+                            <button onclick="deleteProduct({{ product.id }})" style="color: #ff0000; background: none; border: none; cursor: pointer; padding: 5px 10px;">Delete</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<script>
+async function deleteProduct(id) {
+    if (!confirm('Are you sure you want to delete this product?')) return;
+    
+    try {
+        const response = await fetch(`/admin/api/products/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            alert('Product deleted successfully');
+            location.reload();
+        }
+    } catch (error) {
+        alert('Error deleting product');
+    }
+}
+</script>
+{% endblock %}

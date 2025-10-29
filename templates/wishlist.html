@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Wishlist - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title" data-aos="fade-up">My Wishlist</h1>
+
+        <div id="wishlist-content" style="margin-top: 60px;">
+            <div class="wishlist-empty" style="text-align: center; padding: 100px 20px;">
+                <i class="fas fa-heart" style="font-size: 80px; color: var(--accent-color); margin-bottom: 20px;"></i>
+                <h2 style="font-size: 24px; margin-bottom: 15px;">Your wishlist is empty</h2>
+                <p style="color: var(--accent-color); margin-bottom: 30px;">Save your favorite items here</p>
+                <a href="/products" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', loadWishlist);
+
+async function loadWishlist() {
+    try {
+        const response = await fetch('/api/wishlist');
+        const data = await response.json();
+        
+        if (data.items.length === 0) return;
+
+        const content = document.getElementById('wishlist-content');
+        content.innerHTML = `
+            <div class="product-grid">
+                ${data.items.map(item => `
+                    <div class="product-card" data-aos="fade-up">
+                        <div class="product-image-wrapper">
+                            <img src="${item.image}" alt="${item.name}" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${item.name}</h3>
+                            <p class="product-price">₹${item.price}</p>
+                            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                                <button onclick="window.location.href='/product/${item.product_id}'" class="btn btn-primary" style="flex: 1; padding: 10px;">View</button>
+                                <button onclick="removeFromWishlistPage(${item.id})" class="btn btn-secondary" style="padding: 10px 15px;"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    } catch (error) {
+        console.error('Error loading wishlist:', error);
+    }
+}
+
+async function removeFromWishlistPage(itemId) {
+    try {
+        const response = await fetch(`/api/wishlist/remove/${itemId}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            loadWishlist();
+            loadWishlistCount();
+            showNotification('Removed from wishlist');
+        }
+    } catch (error) {
+        console.error('Error removing item:', error);
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Orders - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h1 style="font-size: 36px;">Manage Orders</h1>
+            <div style="display: flex; gap: 15px;">
+                <a href="/admin" class="btn btn-secondary">Dashboard</a>
+                <a href="/admin/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                <thead>
+                    <tr style="background: var(--light-bg);">
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Order #</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Status</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Payment Status</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Total</th>
+                        <th style="padding: 15px; text-align: left; font-weight: 600;">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 15px;">{{ order.order_number }}</td>
+                        <td style="padding: 15px;">{{ order.status }}</td>
+                        <td style="padding: 15px;">{{ order.payment_status }}</td>
+                        <td style="padding: 15px;">₹{{ order.total_amount }}</td>
+                        <td style="padding: 15px;">{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="padding: 30px; text-align: center; color: var(--accent-color);">No orders yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title" data-aos="fade-up">Shopping Cart</h1>
+
+        <div id="cart-content" style="margin-top: 60px;">
+            <div class="cart-empty-state" style="text-align: center; padding: 100px 20px;">
+                <i class="fas fa-shopping-bag" style="font-size: 80px; color: var(--accent-color); margin-bottom: 20px;"></i>
+                <h2 style="font-size: 24px; margin-bottom: 15px;">Your cart is empty</h2>
+                <p style="color: var(--accent-color); margin-bottom: 30px;">Start shopping to add items to your cart</p>
+                <a href="/products" class="btn btn-primary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', loadCart);
+
+async function loadCart() {
+    try {
+        const response = await fetch('/api/cart');
+        const data = await response.json();
+        
+        const cartContent = document.getElementById('cart-content');
+        
+        if (data.items.length === 0) {
+            return;
+        }
+
+        cartContent.innerHTML = `
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+                <div class="cart-items">
+                    ${data.items.map(item => `
+                        <div class="cart-item-row" style="display: flex; gap: 20px; padding: 30px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+                            <img src="${item.image}" alt="${item.name}" style="width: 150px; height: 200px; object-fit: cover;">
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 18px; margin-bottom: 10px;">${item.name}</h3>
+                                <p style="color: var(--accent-color); margin-bottom: 5px;">Size: ${item.size || 'N/A'}</p>
+                                ${item.color ? `<p style="color: var(--accent-color); margin-bottom: 5px;">Color: ${item.color}</p>` : ''}
+                                <p style="font-size: 20px; font-weight: 600; margin-top: 15px;">₹${item.price}</p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-end;">
+                                <button onclick="removeFromCart(${item.id})" style="color: var(--accent-color); font-size: 20px; padding: 5px;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div style="display: flex; gap: 10px; align-items: center; border: 1px solid var(--border-color); padding: 5px;">
+                                    <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" style="padding: 5px 10px; font-size: 18px;">-</button>
+                                    <span style="padding: 0 15px; font-weight: 600;">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" style="padding: 5px 10px; font-size: 18px;">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="cart-summary" style="background: var(--light-bg); padding: 30px; height: fit-content; position: sticky; top: 120px;">
+                    <h2 style="font-size: 24px; margin-bottom: 30px;">Order Summary</h2>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                        <span>Subtotal</span>
+                        <span>₹${data.total.toFixed(2)}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
+                        <span>Shipping</span>
+                        <span>${data.total >= 2999 ? 'FREE' : '₹99'}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; margin-bottom: 30px;">
+                        <span>Total</span>
+                        <span>₹${(data.total + (data.total >= 2999 ? 0 : 99)).toFixed(2)}</span>
+                    </div>
+                    <a href="/checkout" class="btn btn-primary" style="width: 100%; text-align: center; padding: 18px;">Proceed to Checkout</a>
+                    <a href="/products" class="btn btn-secondary" style="width: 100%; text-align: center; padding: 18px; margin-top: 15px;">Continue Shopping</a>
+                </div>
+            </div>
+        `;
+    } catch (error) {
+        console.error('Error loading cart:', error);
+    }
+}
+
+async function updateQuantity(itemId, newQuantity) {
+    if (newQuantity < 1) {
+        await removeFromCart(itemId);
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/cart/update/${itemId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ quantity: newQuantity })
+        });
+
+        if (response.ok) {
+            loadCart();
+            loadCartCount();
+        }
+    } catch (error) {
+        console.error('Error updating quantity:', error);
+    }
+}
+
+async function removeFromCart(itemId) {
+    try {
+        const response = await fetch(`/api/cart/remove/${itemId}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            loadCart();
+            loadCartCount();
+            showNotification('Item removed from cart');
+        }
+    } catch (error) {
+        console.error('Error removing item:', error);
+    }
+}
+</script>
+
+<style>
+@media (max-width: 768px) {
+    #cart-content > div {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .cart-item-row {
+        flex-direction: column !important;
+    }
+    
+    .cart-item-row img {
+        width: 100% !important;
+        height: auto !important;
+    }
+}
+</style>
+{% endblock %}

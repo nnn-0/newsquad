@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title" data-aos="fade-up">Get In Touch</h1>
+        <p style="text-align: center; font-size: 18px; color: var(--accent-color); margin-bottom: 60px;" data-aos="fade-up">
+            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto;">
+            <div data-aos="fade-right">
+                <h2 style="font-size: 28px; margin-bottom: 30px;">Contact Information</h2>
+                
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 18px; margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Address</h3>
+                    <p style="color: var(--accent-color); line-height: 1.6;">
+                        123 Fashion Street<br>
+                        Mumbai, Maharashtra 400001<br>
+                        India
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 18px; margin-bottom: 10px;"><i class="fas fa-phone" style="margin-right: 10px;"></i> Phone</h3>
+                    <p style="color: var(--accent-color);">+91 98765 43210</p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 18px; margin-bottom: 10px;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> Email</h3>
+                    <p style="color: var(--accent-color);">support@ptsquad.com</p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 18px; margin-bottom: 10px;"><i class="fas fa-clock" style="margin-right: 10px;"></i> Business Hours</h3>
+                    <p style="color: var(--accent-color);">
+                        Monday - Friday: 9:00 AM - 6:00 PM<br>
+                        Saturday: 10:00 AM - 4:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+            </div>
+
+            <div data-aos="fade-left">
+                <h2 style="font-size: 28px; margin-bottom: 30px;">Send Us a Message</h2>
+                <form id="contact-form">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Name</label>
+                        <input type="text" name="name" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Email</label>
+                        <input type="email" name="email" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Subject</label>
+                        <input type="text" name="subject" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Message</label>
+                        <textarea name="message" rows="6" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); font-size: 16px; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    showNotification('Thank you! Your message has been sent.');
+    e.target.reset();
+});
+</script>
+
+<style>
+@media (max-width: 768px) {
+    section > div > div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+{% endblock %}

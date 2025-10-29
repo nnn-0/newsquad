@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 80px;" class="product-detail-grid">
+            <div class="product-images" data-aos="fade-right">
+                <div class="main-image" style="margin-bottom: 20px;">
+                    <img id="main-product-image" src="{{ product.image_url }}" alt="{{ product.name }}" style="width: 100%; cursor: zoom-in;">
+                </div>
+                <div class="thumbnail-images" style="display: flex; gap: 10px;">
+                    <img src="{{ product.image_url }}" onclick="changeMainImage(this.src)" style="width: 100px; height: 100px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--primary-color)'" onmouseout="this.style.borderColor='transparent'">
+                    {% if product.image_url_2 %}
+                    <img src="{{ product.image_url_2 }}" onclick="changeMainImage(this.src)" style="width: 100px; height: 100px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--primary-color)'" onmouseout="this.style.borderColor='transparent'">
+                    {% endif %}
+                    {% if product.image_url_3 %}
+                    <img src="{{ product.image_url_3 }}" onclick="changeMainImage(this.src)" style="width: 100px; height: 100px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--primary-color)'" onmouseout="this.style.borderColor='transparent'">
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="product-details" data-aos="fade-left">
+                <div class="product-badges" style="margin-bottom: 20px;">
+                    {% if product.is_new %}
+                    <span class="badge-new" style="display: inline-block;">New</span>
+                    {% endif %}
+                    {% if product.is_trending %}
+                    <span class="badge-trending" style="display: inline-block; margin-left: 10px;">Trending</span>
+                    {% endif %}
+                </div>
+
+                <h1 style="font-size: 36px; font-weight: 400; margin-bottom: 20px;">{{ product.name }}</h1>
+                <p style="font-size: 32px; font-weight: 600; margin-bottom: 30px;">₹{{ product.price }}</p>
+
+                {% if product.free_shipping %}
+                <p class="free-shipping-badge" style="font-size: 14px; color: #00aa00; margin-bottom: 30px;">
+                    <i class="fas fa-shipping-fast"></i> This item qualifies for free shipping
+                </p>
+                {% endif %}
+
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 10px;">Select Size:</label>
+                    <select id="size-select" style="width: 100%; padding: 15px; border: 1px solid var(--border-color); font-size: 16px;">
+                        <option value="">Choose a size</option>
+                        {% for size in product.sizes.split(',') %}
+                        <option value="{{ size }}">{{ size }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {% if product.colors %}
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 10px;">Color:</label>
+                    <div style="display: flex; gap: 10px;">
+                        {% for color in product.colors.split(',') %}
+                        <button class="color-option" onclick="selectColor(this, '{{ color }}')" style="padding: 10px 20px; border: 1px solid var(--border-color); background: white; cursor: pointer; transition: var(--transition);">{{ color }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <button onclick="addToCartFromDetail()" class="btn btn-primary" style="width: 100%; padding: 20px; margin-bottom: 15px; font-size: 16px;">Add to Bag</button>
+                <button onclick="addToWishlist({{ product.id }})" class="btn btn-secondary" style="width: 100%; padding: 20px;">
+                    <i class="fas fa-heart"></i> Add to Wishlist
+                </button>
+
+                <div style="margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border-color);">
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">Description</h3>
+                    <p style="line-height: 1.8; color: var(--accent-color);">{{ product.description }}</p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">Product Details</h3>
+                    <ul style="list-style: none; line-height: 2; color: var(--accent-color);">
+                        <li><strong>Category:</strong> {{ product.category|title }}</li>
+                        <li><strong>Available Sizes:</strong> {{ product.sizes }}</li>
+                        {% if product.colors %}
+                        <li><strong>Available Colors:</strong> {{ product.colors }}</li>
+                        {% endif %}
+                        <li><strong>Stock:</strong> {% if product.stock > 0 %}In Stock ({{ product.stock }} available){% else %}Out of Stock{% endif %}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% if related_products %}
+        <div style="margin-top: 100px;">
+            <h2 class="section-title" data-aos="fade-up">You May Also Like</h2>
+            <div class="product-grid" style="margin-top: 40px;">
+                {% for related in related_products %}
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-image-wrapper">
+                        <img src="{{ related.image_url }}" alt="{{ related.name }}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <a href="/product/{{ related.id }}">
+                            <h3 class="product-name">{{ related.name }}</h3>
+                            <p class="product-price">₹{{ related.price }}</p>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+let selectedSize = '';
+let selectedColor = '';
+
+function changeMainImage(src) {
+    document.getElementById('main-product-image').src = src;
+}
+
+function selectColor(button, color) {
+    document.querySelectorAll('.color-option').forEach(btn => {
+        btn.style.background = 'white';
+        btn.style.borderColor = 'var(--border-color)';
+    });
+    button.style.background = 'var(--primary-color)';
+    button.style.color = 'white';
+    selectedColor = color;
+}
+
+async function addToCartFromDetail() {
+    selectedSize = document.getElementById('size-select').value;
+    
+    if (!selectedSize) {
+        showNotification('Please select a size', 'error');
+        return;
+    }
+
+    await addToCart({{ product.id }}, selectedSize, selectedColor);
+}
+
+@media (max-width: 768px) {
+    .product-detail-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+</script>
+{% endblock %}

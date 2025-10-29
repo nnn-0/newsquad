@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-section">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600" alt="Hero" class="hero-image">
+    <div class="hero-content">
+        <h1 class="hero-title">Autumn<br>Additions</h1>
+        <div class="hero-buttons">
+            <a href="/products?gender=men" class="btn btn-light">Shop Men's</a>
+            <a href="/products?gender=women" class="btn btn-light">Shop Women's</a>
+        </div>
+    </div>
+</section>
+
+<section class="hero-section" style="height: 60vh;">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600" alt="Women's Collection" class="hero-image">
+    <div class="hero-content">
+        <p class="hero-subtitle">Men's</p>
+        <h2 class="hero-title" style="font-size: 64px;">Transitional<br>Layering</h2>
+        <div class="hero-buttons">
+            <a href="/products?category=jackets" class="btn btn-light">Shop Now</a>
+        </div>
+    </div>
+</section>
+
+<section class="hero-section" style="height: 60vh;">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600" alt="Knitwear" class="hero-image">
+    <div class="hero-content">
+        <p class="hero-subtitle">Women's</p>
+        <h2 class="hero-title" style="font-size: 64px;">Brushed<br>Knits</h2>
+        <div class="hero-buttons">
+            <a href="/products?category=knitwear" class="btn btn-light">Shop Now</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+    <div class="container">
+        <h2 class="section-title">Seasonal Goods</h2>
+        <p class="section-subtitle">Discover our latest collection</p>
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/products" class="btn btn-primary">Shop Now</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--light-bg);">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">New Arrivals</h2>
+        
+        <div class="filter-tabs" style="text-align: center; margin-bottom: 50px;" data-aos="fade-up">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('men')">Men's</button>
+            <button class="filter-btn" onclick="filterProducts('women')">Women's</button>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card" data-gender="{{ product.gender }}" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 50 }}">
+                <div class="product-badges">
+                    {% if product.is_new %}
+                    <span class="badge-new">New</span>
+                    {% endif %}
+                    {% if product.is_trending %}
+                    <span class="badge-trending">Trending</span>
+                    {% endif %}
+                </div>
+                
+                <div class="product-image-wrapper">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+                    {% if product.image_url_2 %}
+                    <img src="{{ product.image_url_2 }}" alt="{{ product.name }}" class="product-image-2">
+                    {% endif %}
+                </div>
+
+                <div class="product-actions">
+                    <button class="quick-add-btn" onclick="window.location.href='/product/{{ product.id }}'">Quick View</button>
+                    <button class="wishlist-btn-card" onclick="addToWishlist({{ product.id }})"><i class="fas fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <a href="/product/{{ product.id }}">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-price">₹{{ product.price }}</p>
+                        {% if product.free_shipping %}
+                        <p class="free-shipping-badge"><i class="fas fa-shipping-fast"></i> Free Shipping Available</p>
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;" data-aos="fade-up">
+            <a href="/products" class="btn btn-primary">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.filter-tabs {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    border-color: var(--primary-color);
+}
+</style>
+
+<script>
+function filterProducts(gender) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    const products = document.querySelectorAll('.product-card');
+    products.forEach(product => {
+        if (gender === 'all' || product.dataset.gender === gender) {
+            product.style.display = 'block';
+            gsap.from(product, {
+                opacity: 0,
+                y: 30,
+                duration: 0.5,
+                ease: 'power2.out'
+            });
+        } else {
+            product.style.display = 'none';
+        }
+    });
+}
+</script>
+{% endblock %}

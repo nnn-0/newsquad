@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmation - PT Squad{% endblock %}
+
+{% block content %}
+<div style="height: 100px;"></div>
+
+<section class="section">
+    <div class="container" style="max-width: 800px; text-align: center;">
+        <div data-aos="zoom-in">
+            <i class="fas fa-check-circle" style="font-size: 100px; color: #00aa00; margin-bottom: 30px;"></i>
+            <h1 style="font-size: 42px; margin-bottom: 20px;">Order Confirmed!</h1>
+            <p style="font-size: 18px; color: var(--accent-color); margin-bottom: 40px;">
+                Thank you for your purchase. Your order has been successfully placed.
+            </p>
+
+            <div style="background: var(--light-bg); padding: 40px; margin-bottom: 40px; text-align: left;">
+                <h2 style="font-size: 24px; margin-bottom: 20px;">Order Details</h2>
+                <p style="margin-bottom: 10px;"><strong>Order Number:</strong> #{{ session_id[:8].upper() if session_id else 'PENDING' }}</p>
+                <p style="margin-bottom: 10px;"><strong>Order Date:</strong> {{ "now"|default("Today") }}</p>
+                <p style="margin-bottom: 10px;"><strong>Estimated Delivery:</strong> 5-7 business days</p>
+            </div>
+
+            <p style="font-size: 16px; margin-bottom: 30px;">
+                A confirmation email has been sent to your email address with order details.
+            </p>
+
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="/products" class="btn btn-primary">Continue Shopping</a>
+                <a href="/" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

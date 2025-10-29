@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PT Squad - A Mindset For Purposeful Living{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <p class="announcement-text">Free shipping on orders over ₹2999 | Shop Now</p>
+        </div>
+    </div>
+
+    <header class="header" id="header">
+        <div class="header-container">
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="logo">
+                <a href="/">PT SQUAD</a>
+            </div>
+
+            <nav class="nav-desktop">
+                <ul class="nav-menu">
+                    <li><a href="/products?gender=men">Shop Men's</a></li>
+                    <li><a href="/products?gender=women">Shop Women's</a></li>
+                    <li><a href="/products">New Arrivals</a></li>
+                    <li><a href="/loyalty">Rewards</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <a href="#" class="icon-btn search-btn"><i class="fas fa-search"></i></a>
+                <a href="/wishlist" class="icon-btn wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </a>
+                <a href="/cart" class="icon-btn cart-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-content">
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="/products?gender=men">Shop Men's</a></li>
+                    <li><a href="/products?gender=women">Shop Women's</a></li>
+                    <li><a href="/products">New Arrivals</a></li>
+                    <li><a href="/loyalty">Rewards</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="search-overlay" id="search-overlay">
+        <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+        <div class="search-content">
+            <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="loyalty-section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Join the family</h2>
+            <p class="section-subtitle">Get exclusive benefits and rewards by joining the Loyalty Dept. and becoming an active member of our family.</p>
+            <a href="/loyalty" class="btn btn-primary">Sign up</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-overlay"></div>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="/products?gender=men">Men's</a></li>
+                        <li><a href="/products?gender=women">Women's</a></li>
+                        <li><a href="/products">New Arrivals</a></li>
+                        <li><a href="/products?category=sale">Sale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="/about">Our Story</a></li>
+                        <li><a href="/loyalty">Loyalty Program</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PT Squad. All rights reserved.</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h3>Shopping Cart</h3>
+            <button class="cart-close" id="cart-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-sidebar-content" id="cart-sidebar-content">
+            <p class="cart-empty">Your cart is empty</p>
+        </div>
+        <div class="cart-sidebar-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-sidebar-total">₹0</span>
+            </div>
+            <a href="/cart" class="btn btn-primary btn-block">View Cart</a>
+            <a href="/checkout" class="btn btn-secondary btn-block">Checkout</a>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
